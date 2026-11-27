@@ -17,7 +17,7 @@ Structure
 - SEO:             sitemap.xml, robots.txt
 
 Connected services
-- Forms (contact, job applications, product "notify me"): Formspree form mdegbvea, the same form as nishanth.dev.
+- Forms (contact, job applications, product "notify me"): Formspree, the same form as nishanth.dev.
   In your Formspree dashboard, check that nssoftbytes.com is allowed if you have restricted the form to certain domains.
   Each form sends a different subject line, so you can tell the messages apart.
 - Booking: https://cal.com/nishanth-kumar-n-s-5o5mxz/30min
