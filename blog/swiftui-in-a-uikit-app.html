@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adding SwiftUI to a UIKit app without a rewrite | NS Softbytes</title>
+<meta name="description" content="How to bring SwiftUI into a large UIKit codebase one screen at a time, and the traps to watch for.">
+<link rel="canonical" href="https://nishanth.dev/blog/swiftui-in-a-uikit-app.html">
+<meta name="theme-color" content="#042B59">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NS Softbytes">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Adding SwiftUI to a UIKit app without a rewrite | NS Softbytes">
+<meta property="og:description" content="How to bring SwiftUI into a large UIKit codebase one screen at a time, and the traps to watch for.">
+<meta property="og:url" content="https://nssoftbytes.com/blog/swiftui-in-a-uikit-app.html">
+<meta property="og:image" content="https://nssoftbytes.com/assets/img/og/swiftui-in-a-uikit-app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Adding SwiftUI to a UIKit app without a rewrite", "description": "How to bring SwiftUI into a large UIKit codebase one screen at a time, and the traps to watch for.", "datePublished": "2026-11-26", "inLanguage": "en", "author": {"@type": "Person", "name": "Nishanth Kumar", "url": "https://nishanth.dev"}, "publisher": {"@type": "Organization", "name": "NS Softbytes", "logo": {"@type": "ImageObject", "url": "https://nssoftbytes.com/assets/img/icon-512.png"}}, "image": "https://nssoftbytes.com/assets/img/og/swiftui-in-a-uikit-app.png", "mainEntityOfPage": "https://nssoftbytes.com/blog/swiftui-in-a-uikit-app.html"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="NS Softbytes home"><svg class="brand-mark" viewBox="30 140 690 390" aria-hidden="true" focusable="false"><path class="ink" d="M78 380 V234 L312 476 V184" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path class="ink" d="M588 232 H530 A64 64 0 0 0 530 360 H612 A62 62 0 0 1 612 484 H469" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle class="byte" cx="78" cy="480" r="28"/><circle class="byte" cx="676" cy="232" r="28"/></svg><span class="brand-name">NS Softbytes</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About us</a><a href="../services.html">What we do</a><a href="../products.html">Products</a><a href="../blog.html" aria-current="page">Blog</a></nav>
+    <div class="header-end">
+      <div class="lang" role="group" aria-label="Language"><a href="../blog.html" lang="en" hreflang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">/</span><a href="../nl/blog.html" lang="nl" hreflang="nl">NL</a></div>
+      <a class="btn btn-glass header-cta" href="../contact.html">Contact us</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-sm post-hero">
+  <div class="hero-frame">
+    <p class="crumbs"><a href="../blog.html">Blog</a> / iOS</p>
+    <h1>Adding SwiftUI to a UIKit app without a rewrite</h1>
+    <p class="lead" style="max-width: 720px">How to bring SwiftUI into a large UIKit codebase one screen at a time, and the traps to watch for.</p>
+    <div class="post-meta"><span class="by"><img src="../assets/img/nishanth-kumar.jpg" alt="" width="36" height="36">Nishanth Kumar</span><time datetime="2026-11-26">26 November 2026</time><span>6 min read</span></div>
+  </div>
+</section>
+<section class="section"><div class="container">
+  <article class="post-body">
+<p>Most iOS apps with real users were built in UIKit, and a full rewrite in SwiftUI is rarely worth the risk. You don’t have to choose. UIKit and SwiftUI work side by side, so you can build new screens in SwiftUI and leave the rest of the app alone.</p>
+<p>I’ve done this on large apps, including new SwiftUI screens inside the existing UIKit app for Jumbo, one of the largest supermarket chains in the Netherlands. This is the approach I use.</p>
+
+<h2>Start with one leaf screen</h2>
+<p>Pick a screen at the end of a flow with few dependencies: a detail page, a settings screen or an onboarding step. Avoid the home screen or anything the rest of the app depends on. A small first screen lets the team learn SwiftUI on real code without putting the whole app at risk.</p>
+
+<h2>Host it with UIHostingController</h2>
+<p><code>UIHostingController</code> wraps a SwiftUI view in a normal view controller, so the rest of the app doesn’t need to know SwiftUI is involved. To show a full screen, push it like any other view controller:</p>
+<pre><code>let detail = ProductDetailView(viewModel: viewModel)
+let host = UIHostingController(rootView: detail)
+host.title = product.name
+navigationController?.pushViewController(host, animated: true)</code></pre>
+<p>To use SwiftUI for part of a screen, add the hosting controller as a child:</p>
+<pre><code>let host = UIHostingController(rootView: PromoBanner(promo: promo))
+host.sizingOptions = .intrinsicContentSize   // iOS 16+
+addChild(host)
+host.view.translatesAutoresizingMaskIntoConstraints = false
+containerView.addSubview(host.view)
+NSLayoutConstraint.activate([
+    host.view.topAnchor.constraint(equalTo: containerView.topAnchor),
+    host.view.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+    host.view.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
+    host.view.bottomAnchor.constraint(equalTo: containerView.bottomAnchor)
+])
+host.didMove(toParent: self)</code></pre>
+<p>Setting <code>sizingOptions</code> to <code>.intrinsicContentSize</code> lets Auto Layout use the size SwiftUI asks for, so you don’t have to hard-code heights. For table and collection view cells, iOS 16 added <code>UIHostingConfiguration</code>, which is simpler and sizes the cell for you:</p>
+<pre><code>cell.contentConfiguration = UIHostingConfiguration {
+    ProductRow(product: product)
+}</code></pre>
+
+<h2>Share state, don’t duplicate it</h2>
+<p>The most common mistake I see is a second copy of the data just for the SwiftUI screens. Keep your existing services and models as the single source of truth, and give the SwiftUI view a view model that wraps them:</p>
+<pre><code>final class CartViewModel: ObservableObject {
+    @Published private(set) var items: [CartItem] = []
+    private let cartService: CartService
+
+    init(cartService: CartService) {
+        self.cartService = cartService
+        items = cartService.items
+    }
+
+    func remove(_ item: CartItem) {
+        cartService.remove(item)
+        items = cartService.items
+    }
+}</code></pre>
+<p>When UIKit creates the view model and passes it in, the SwiftUI view should hold it with <code>@ObservedObject</code>, because the view doesn’t own it. Use <code>@StateObject</code> only when the view creates the object itself. Mixing these up gives you screens that reset or reload whenever the parent redraws. On iOS 17 and later you can use the <code>@Observable</code> macro instead, and the same rule applies: the owner keeps it in <code>@State</code>, everyone else just receives it.</p>
+
+<h2>Keep navigation in UIKit, for now</h2>
+<p>Let SwiftUI views report what happened, and let UIKit decide where to go. Closures work well:</p>
+<pre><code>struct ProductDetailView: View {
+    @ObservedObject var viewModel: ProductDetailViewModel
+    var onAddToCart: (Product) -> Void
+
+    var body: some View {
+        Button("Add to cart") { onAddToCart(viewModel.product) }
+    }
+}</code></pre>
+<p>The view controller or coordinator that pushed the screen handles <code>onAddToCart</code>. Don’t wrap a hosted screen in its own <code>NavigationStack</code> while it sits inside a <code>UINavigationController</code>, or you’ll get two navigation bars. Once most screens in a flow are SwiftUI, move that whole flow to <code>NavigationStack</code> in one step.</p>
+
+<h2>Make both worlds look the same</h2>
+<p>Users shouldn’t be able to tell which screens are SwiftUI. Define colours in the asset catalog so UIKit reads <code>UIColor(named:)</code> and SwiftUI reads <code>Color("BrandPrimary")</code> from the same place. Use semantic text styles like <code>.body</code> and <code>.headline</code> in both, so Dynamic Type works everywhere. Check spacing and corner radius against your existing components before the first screen ships.</p>
+
+<h2>Watch for these traps</h2>
+<ul>
+<li><strong>Deployment target.</strong> Many SwiftUI APIs depend on the iOS version. Check every API against your minimum supported version, not the one on your phone.</li>
+<li><strong>Sizing in stack views and cells.</strong> Without <code>sizingOptions</code> or <code>UIHostingConfiguration</code>, hosted views often end up the wrong height.</li>
+<li><strong>Heavy work in <code>body</code>.</strong> SwiftUI may call <code>body</code> often. Keep formatting, sorting and image processing in the view model.</li>
+<li><strong>Tests.</strong> Keep logic in view models so XCTest covers it, and add XCUITest flows where UIKit and SwiftUI screens meet.</li>
+</ul>
+
+<h2>The payoff</h2>
+<p>Done this way, the app stays stable, the team keeps shipping features, and every new SwiftUI screen is cheaper than the last. Over time most new work lands in SwiftUI, and nobody had to stop for a rewrite.</p>
+<p class="post-note">This article was first published on <a href="https://nishanth.dev/blog/swiftui-in-a-uikit-app.html">nishanth.dev</a>, the personal site of our founder.</p>
+  </article>
+  <aside class="post-cta" aria-label="Work with us">
+    <img src="../assets/img/nishanth-kumar.jpg" alt="" width="64" height="64">
+    <div><strong>Want help with this on your product?</strong><span>We build, review and scale apps, web platforms and the cloud behind them.</span></div>
+    <a class="btn btn-light" href="https://cal.com/nishanth-kumar-n-s-5o5mxz/30min" target="_blank" rel="noopener">Book a call</a>
+  </aside>
+</div></section>
+<section class="section section-alt"><div class="container">
+  <div class="section-head"><h2>More articles</h2><a href="../blog.html">All articles</a></div>
+  <div class="articles"><a class="article" href="../blog/native-ios-vs-react-native.html" data-topic="mobile"><span class="topic">Mobile</span><h3>Native iOS or React Native: how to choose for your app</h3><p>The questions we ask before recommending Swift, React Native or a mix of both.</p><span class="meta">6 min read</span></a><a class="article" href="../blog/objective-c-to-swift-migration.html" data-topic="mobile"><span class="topic">iOS</span><h3>Moving Objective-C to Swift, one file at a time</h3><p>A practical way to modernise an older iOS codebase without stopping feature work.</p><span class="meta">4 min read</span></a><a class="article" href="../blog/ios-code-review-checklist.html" data-topic="mobile"><span class="topic">Code review</span><h3>My iOS code review checklist</h3><p>What I look for in a Swift pull request, from state and memory to tests and tone.</p><span class="meta">4 min read</span></a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="NS Softbytes"><svg class="brand-mark" viewBox="30 140 690 390" aria-hidden="true" focusable="false"><path class="ink" d="M78 380 V234 L312 476 V184" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path class="ink" d="M588 232 H530 A64 64 0 0 0 530 360 H612 A62 62 0 0 1 612 484 H469" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle class="byte" cx="78" cy="480" r="28"/><circle class="byte" cx="676" cy="232" r="28"/></svg><span class="brand-name">NS Softbytes</span></a>
+        <p>Custom software, web and mobile development. Headquartered in Almere, the Netherlands.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../about.html">About us</a></li>
+          <li><a href="../services.html">What we do</a></li>
+          <li><a href="../products.html">Products</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Careers</h2>
+        <ul>
+          <li><a href="../careers.html">Work with us</a></li>
+          <li><a href="../careers.html#apply">Open application</a></li>
+          <li><a class="hiring" href="../careers.html">We’re growing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Our offices</h2>
+        <div class="footer-offices">
+          <div class="footer-office"><strong>Almere</strong><span class="role">Headquarters</span><span>Netherlands</span></div>
+          <div class="footer-office"><strong>Ottawa</strong><span class="role alt">Regional office</span><span>Canada</span></div>
+          <div class="footer-office"><strong>Chennai</strong><span class="role alt">Development centre</span><span>India</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> NS Softbytes. All rights reserved.</p>
+      <ul>
+        <li>KvK 92802818</li>
+        
+        <li><a href="../privacy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I build websites that are fast and easy to find | NS Softbytes</title>
+<meta name="description" content="The principles I follow for websites and web apps, from page speed and search to accessibility and working with your mobile app.">
+<link rel="canonical" href="https://nishanth.dev/blog/website-development.html">
+<meta name="theme-color" content="#042B59">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NS Softbytes">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How I build websites that are fast and easy to find | NS Softbytes">
+<meta property="og:description" content="The principles I follow for websites and web apps, from page speed and search to accessibility and working with your mobile app.">
+<meta property="og:url" content="https://nssoftbytes.com/blog/website-development.html">
+<meta property="og:image" content="https://nssoftbytes.com/assets/img/og/website-development.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How I build websites that are fast and easy to find", "description": "The principles I follow for websites and web apps, from page speed and search to accessibility and working with your mobile app.", "datePublished": "2026-11-26", "inLanguage": "en", "author": {"@type": "Person", "name": "Nishanth Kumar", "url": "https://nishanth.dev"}, "publisher": {"@type": "Organization", "name": "NS Softbytes", "logo": {"@type": "ImageObject", "url": "https://nssoftbytes.com/assets/img/icon-512.png"}}, "image": "https://nssoftbytes.com/assets/img/og/website-development.png", "mainEntityOfPage": "https://nssoftbytes.com/blog/website-development.html"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="NS Softbytes home"><svg class="brand-mark" viewBox="30 140 690 390" aria-hidden="true" focusable="false"><path class="ink" d="M78 380 V234 L312 476 V184" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path class="ink" d="M588 232 H530 A64 64 0 0 0 530 360 H612 A62 62 0 0 1 612 484 H469" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle class="byte" cx="78" cy="480" r="28"/><circle class="byte" cx="676" cy="232" r="28"/></svg><span class="brand-name">NS Softbytes</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About us</a><a href="../services.html">What we do</a><a href="../products.html">Products</a><a href="../blog.html" aria-current="page">Blog</a></nav>
+    <div class="header-end">
+      <div class="lang" role="group" aria-label="Language"><a href="../blog.html" lang="en" hreflang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">/</span><a href="../nl/blog.html" lang="nl" hreflang="nl">NL</a></div>
+      <a class="btn btn-glass header-cta" href="../contact.html">Contact us</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-sm post-hero">
+  <div class="hero-frame">
+    <p class="crumbs"><a href="../blog.html">Blog</a> / Web</p>
+    <h1>How I build websites that are fast and easy to find</h1>
+    <p class="lead" style="max-width: 720px">The principles I follow for websites and web apps, from page speed and search to accessibility and working with your mobile app.</p>
+    <div class="post-meta"><span class="by"><img src="../assets/img/nishanth-kumar.jpg" alt="" width="36" height="36">Nishanth Kumar</span><time datetime="2026-11-26">26 November 2026</time><span>3 min read</span></div>
+  </div>
+</section>
+<section class="section"><div class="container">
+  <article class="post-body">
+<p>Most of my work starts on the iPhone, but almost every app needs a website: a page that explains the product, a dashboard for customers, or an admin panel for the team. I build those in React and TypeScript, with PHP and MySQL backends, as I did for the Innovation Factors analytics platform and the Business Dhronacharya course platform. These are the principles I follow.</p>
+
+<h2>Start with what the site is for</h2>
+<p>A marketing site, a web app and an admin panel are very different things. Before choosing any technology, I want to know who visits, what they should be able to do, and what counts as success: sign-ups, bookings, sales or saved time. That decides the structure, the content and the stack.</p>
+
+<h2>Fast by default</h2>
+<p>Speed is a feature. Visitors leave slow pages, and search engines notice. I keep pages light, serve images at the size they’re shown, avoid libraries the site doesn’t need, and check every page with tools like Lighthouse and PageSpeed Insights before it goes live.</p>
+
+<h2>Easy to find on Google</h2>
+<p>Good search results start with good structure, not tricks:</p>
+<ul>
+<li>One clear main heading per page, and a sensible heading order below it.</li>
+<li>A unique title and description for every page.</li>
+<li>Structured data, so search engines understand what a page is about.</li>
+<li>A sitemap, submitted through Google Search Console.</li>
+<li>Content that answers the questions your customers actually search for.</li>
+</ul>
+
+<h2>Accessible to everyone</h2>
+<p>An accessible site works for more people and is usually better built. I use semantic HTML, make sure everything works with a keyboard and a screen reader, keep text readable with enough contrast, and give images meaningful alternative text.</p>
+
+<h2>Built to work with your app</h2>
+<p>When there’s also a mobile app, the website shouldn’t be a separate world. I build both on the same API, data and sign-in, so a change in one shows up in the other. Admin panels let your team manage users, content and orders without touching code.</p>
+
+<h2>Choosing the stack</h2>
+<p>For a marketing site, a fast static site is often all you need. For a web app or dashboard, I use React with TypeScript. For the backend, PHP and MySQL with REST APIs have served many of my projects well, with AWS or Firebase for hosting, storage and sign-in. The right choice depends on your team and where the product is heading, so I’ll explain the trade-offs rather than pick by habit.</p>
+
+<h2>The result</h2>
+<p>A site that loads quickly, shows up in search, works for everyone and fits with the rest of your product. If you’re planning one, I’m happy to talk it through.</p>
+<p class="post-note">This article was first published on <a href="https://nishanth.dev/blog/website-development.html">nishanth.dev</a>, the personal site of our founder.</p>
+  </article>
+  <aside class="post-cta" aria-label="Work with us">
+    <img src="../assets/img/nishanth-kumar.jpg" alt="" width="64" height="64">
+    <div><strong>Want help with this on your product?</strong><span>We build, review and scale apps, web platforms and the cloud behind them.</span></div>
+    <a class="btn btn-light" href="https://cal.com/nishanth-kumar-n-s-5o5mxz/30min" target="_blank" rel="noopener">Book a call</a>
+  </aside>
+</div></section>
+<section class="section section-alt"><div class="container">
+  <div class="section-head"><h2>More articles</h2><a href="../blog.html">All articles</a></div>
+  <div class="articles"><a class="article" href="../blog/moving-to-aws-cloud.html" data-topic="cloud"><span class="topic">Cloud</span><h3>Moving your product to AWS: what growing companies should know</h3><p>When the cloud makes sense, which AWS services to start with, and how to keep costs and security under control.</p><span class="meta">7 min read</span></a><a class="article" href="../blog/microservices-vs-monolith.html" data-topic="cloud"><span class="topic">Architecture</span><h3>Microservices or a monolith? How to choose for your product</h3><p>Why most products should start as a well-structured monolith, and the signals that tell you it is time to split.</p><span class="meta">6 min read</span></a><a class="article" href="../blog/do-you-need-kubernetes.html" data-topic="cloud"><span class="topic">Cloud</span><h3>Do you need Kubernetes? A practical guide for product teams</h3><p>What Kubernetes is good at, what it costs to run, and simpler options that fit most products better.</p><span class="meta">6 min read</span></a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="NS Softbytes"><svg class="brand-mark" viewBox="30 140 690 390" aria-hidden="true" focusable="false"><path class="ink" d="M78 380 V234 L312 476 V184" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path class="ink" d="M588 232 H530 A64 64 0 0 0 530 360 H612 A62 62 0 0 1 612 484 H469" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle class="byte" cx="78" cy="480" r="28"/><circle class="byte" cx="676" cy="232" r="28"/></svg><span class="brand-name">NS Softbytes</span></a>
+        <p>Custom software, web and mobile development. Headquartered in Almere, the Netherlands.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../about.html">About us</a></li>
+          <li><a href="../services.html">What we do</a></li>
+          <li><a href="../products.html">Products</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Careers</h2>
+        <ul>
+          <li><a href="../careers.html">Work with us</a></li>
+          <li><a href="../careers.html#apply">Open application</a></li>
+          <li><a class="hiring" href="../careers.html">We’re growing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Our offices</h2>
+        <div class="footer-offices">
+          <div class="footer-office"><strong>Almere</strong><span class="role">Headquarters</span><span>Netherlands</span></div>
+          <div class="footer-office"><strong>Ottawa</strong><span class="role alt">Regional office</span><span>Canada</span></div>
+          <div class="footer-office"><strong>Chennai</strong><span class="role alt">Development centre</span><span>India</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> NS Softbytes. All rights reserved.</p>
+      <ul>
+        <li>KvK 92802818</li>
+        
+        <li><a href="../privacy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

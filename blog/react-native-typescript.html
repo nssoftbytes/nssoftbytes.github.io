@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why I build React Native apps with TypeScript | NS Softbytes</title>
+<meta name="description" content="How TypeScript makes a cross-platform codebase safer, when React Native is the right choice, and when I reach for Swift instead.">
+<link rel="canonical" href="https://nishanth.dev/blog/react-native-typescript.html">
+<meta name="theme-color" content="#042B59">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NS Softbytes">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Why I build React Native apps with TypeScript | NS Softbytes">
+<meta property="og:description" content="How TypeScript makes a cross-platform codebase safer, when React Native is the right choice, and when I reach for Swift instead.">
+<meta property="og:url" content="https://nssoftbytes.com/blog/react-native-typescript.html">
+<meta property="og:image" content="https://nssoftbytes.com/assets/img/og/react-native-typescript.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why I build React Native apps with TypeScript", "description": "How TypeScript makes a cross-platform codebase safer, when React Native is the right choice, and when I reach for Swift instead.", "datePublished": "2026-11-26", "inLanguage": "en", "author": {"@type": "Person", "name": "Nishanth Kumar", "url": "https://nishanth.dev"}, "publisher": {"@type": "Organization", "name": "NS Softbytes", "logo": {"@type": "ImageObject", "url": "https://nssoftbytes.com/assets/img/icon-512.png"}}, "image": "https://nssoftbytes.com/assets/img/og/react-native-typescript.png", "mainEntityOfPage": "https://nssoftbytes.com/blog/react-native-typescript.html"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="NS Softbytes home"><svg class="brand-mark" viewBox="30 140 690 390" aria-hidden="true" focusable="false"><path class="ink" d="M78 380 V234 L312 476 V184" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path class="ink" d="M588 232 H530 A64 64 0 0 0 530 360 H612 A62 62 0 0 1 612 484 H469" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle class="byte" cx="78" cy="480" r="28"/><circle class="byte" cx="676" cy="232" r="28"/></svg><span class="brand-name">NS Softbytes</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About us</a><a href="../services.html">What we do</a><a href="../products.html">Products</a><a href="../blog.html" aria-current="page">Blog</a></nav>
+    <div class="header-end">
+      <div class="lang" role="group" aria-label="Language"><a href="../blog.html" lang="en" hreflang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">/</span><a href="../nl/blog.html" lang="nl" hreflang="nl">NL</a></div>
+      <a class="btn btn-glass header-cta" href="../contact.html">Contact us</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-sm post-hero">
+  <div class="hero-frame">
+    <p class="crumbs"><a href="../blog.html">Blog</a> / React Native</p>
+    <h1>Why I build React Native apps with TypeScript</h1>
+    <p class="lead" style="max-width: 720px">How TypeScript makes a cross-platform codebase safer, when React Native is the right choice, and when I reach for Swift instead.</p>
+    <div class="post-meta"><span class="by"><img src="../assets/img/nishanth-kumar.jpg" alt="" width="36" height="36">Nishanth Kumar</span><time datetime="2026-11-26">26 November 2026</time><span>4 min read</span></div>
+  </div>
+</section>
+<section class="section"><div class="container">
+  <article class="post-body">
+<p>I’ve worked in React Native for over three years alongside native iOS, shipping apps like BLOK Pass and Live Building Systems to both the App Store and Google Play, and training client teams along the way. These days I start every React Native project in TypeScript. Here’s why, and how I set it up.</p>
+
+<h2>Types catch bugs before your users do</h2>
+<p>A React Native codebase passes a lot of data around: API responses, component props, navigation parameters, app state. In plain JavaScript, a typo or a missing field shows up as a crash on someone’s phone. With TypeScript, the editor flags it while you type.</p>
+<pre><code>type Ride = {
+  id: string;
+  driver: string;
+  seats: number;
+};
+
+type RideRowProps = {
+  ride: Ride;
+  onRequest: (id: Ride["id"]) =&gt; void;
+};
+
+export function RideRow({ ride, onRequest }: RideRowProps) {
+  return (
+    &lt;Pressable onPress={() =&gt; onRequest(ride.id)}&gt;
+      &lt;Text&gt;{ride.driver}&lt;/Text&gt;
+      &lt;Text&gt;{ride.seats} seats&lt;/Text&gt;
+    &lt;/Pressable&gt;
+  );
+}</code></pre>
+<p>New React Native projects use TypeScript by default, so there’s little reason to start without it. I also turn on <code>"strict": true</code> in <code>tsconfig.json</code> from day one. It’s far easier than tightening types later.</p>
+
+<h2>Type the API at the boundary</h2>
+<p>Backends don’t always name things the way your app wants. I describe the API response as its own type and convert it once, where it enters the app. The rest of the code only ever sees clean, app-shaped types.</p>
+<pre><code>type ApiRide = { id: string; driver_name: string; seats_left: number };
+
+function toRide(r: ApiRide): Ride {
+  return { id: r.id, driver: r.driver_name, seats: r.seats_left };
+}</code></pre>
+<p>If the backend changes a field, there’s exactly one place to fix.</p>
+
+<h2>Type your navigation</h2>
+<p>Navigation is a common source of bugs: a screen expects a <code>rideId</code> and gets nothing. With React Navigation, a parameter list makes every route and its parameters checked:</p>
+<pre><code>import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+
+type RootStackParamList = {
+  Rides: undefined;
+  RideDetail: { rideId: string };
+};
+
+type Props = NativeStackScreenProps&lt;RootStackParamList, "RideDetail"&gt;;
+
+function RideDetail({ route }: Props) {
+  const { rideId } = route.params; // typed as string
+  // ...
+}</code></pre>
+
+<h2>Share types with the web</h2>
+<p>If you also have a React and TypeScript web app, the same types and business logic can live in a shared package. Your app, your web dashboard and your admin panel then agree on what a ride, an order or a user is.</p>
+
+<h2>When React Native is the right choice</h2>
+<ul>
+<li>You need iOS and Android at launch, with one team.</li>
+<li>Your team already knows React and TypeScript.</li>
+<li>Most of the app is screens, lists, forms and API calls.</li>
+</ul>
+
+<h2>When I reach for Swift instead</h2>
+<ul>
+<li>The app relies on heavy graphics, AR or advanced camera work.</li>
+<li>It depends on the newest Apple-only features.</li>
+<li>Smooth, platform-perfect animation is the product itself.</li>
+</ul>
+<p>It doesn’t have to be all or nothing. Because iOS is my core, when a React Native app needs something the framework doesn’t cover, I write that part as a native module in Swift and keep the rest cross-platform.</p>
+
+<h2>Shipping to both stores</h2>
+<p>A cross-platform app still ships twice. I set up builds, signing and releases for both the App Store and Google Play early, ideally automated, so releasing is routine rather than a weekend project.</p>
+<p class="post-note">This article was first published on <a href="https://nishanth.dev/blog/react-native-typescript.html">nishanth.dev</a>, the personal site of our founder.</p>
+  </article>
+  <aside class="post-cta" aria-label="Work with us">
+    <img src="../assets/img/nishanth-kumar.jpg" alt="" width="64" height="64">
+    <div><strong>Want help with this on your product?</strong><span>We build, review and scale apps, web platforms and the cloud behind them.</span></div>
+    <a class="btn btn-light" href="https://cal.com/nishanth-kumar-n-s-5o5mxz/30min" target="_blank" rel="noopener">Book a call</a>
+  </aside>
+</div></section>
+<section class="section section-alt"><div class="container">
+  <div class="section-head"><h2>More articles</h2><a href="../blog.html">All articles</a></div>
+  <div class="articles"><a class="article" href="../blog/native-ios-vs-react-native.html" data-topic="mobile"><span class="topic">Mobile</span><h3>Native iOS or React Native: how to choose for your app</h3><p>The questions we ask before recommending Swift, React Native or a mix of both.</p><span class="meta">6 min read</span></a><a class="article" href="../blog/swiftui-in-a-uikit-app.html" data-topic="mobile"><span class="topic">iOS</span><h3>Adding SwiftUI to a UIKit app without a rewrite</h3><p>How to bring SwiftUI into a large UIKit codebase one screen at a time, and the traps to watch for.</p><span class="meta">6 min read</span></a><a class="article" href="../blog/objective-c-to-swift-migration.html" data-topic="mobile"><span class="topic">iOS</span><h3>Moving Objective-C to Swift, one file at a time</h3><p>A practical way to modernise an older iOS codebase without stopping feature work.</p><span class="meta">4 min read</span></a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="NS Softbytes"><svg class="brand-mark" viewBox="30 140 690 390" aria-hidden="true" focusable="false"><path class="ink" d="M78 380 V234 L312 476 V184" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path class="ink" d="M588 232 H530 A64 64 0 0 0 530 360 H612 A62 62 0 0 1 612 484 H469" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle class="byte" cx="78" cy="480" r="28"/><circle class="byte" cx="676" cy="232" r="28"/></svg><span class="brand-name">NS Softbytes</span></a>
+        <p>Custom software, web and mobile development. Headquartered in Almere, the Netherlands.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../about.html">About us</a></li>
+          <li><a href="../services.html">What we do</a></li>
+          <li><a href="../products.html">Products</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Careers</h2>
+        <ul>
+          <li><a href="../careers.html">Work with us</a></li>
+          <li><a href="../careers.html#apply">Open application</a></li>
+          <li><a class="hiring" href="../careers.html">We’re growing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Our offices</h2>
+        <div class="footer-offices">
+          <div class="footer-office"><strong>Almere</strong><span class="role">Headquarters</span><span>Netherlands</span></div>
+          <div class="footer-office"><strong>Ottawa</strong><span class="role alt">Regional office</span><span>Canada</span></div>
+          <div class="footer-office"><strong>Chennai</strong><span class="role alt">Development centre</span><span>India</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> NS Softbytes. All rights reserved.</p>
+      <ul>
+        <li>KvK 92802818</li>
+        
+        <li><a href="../privacy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

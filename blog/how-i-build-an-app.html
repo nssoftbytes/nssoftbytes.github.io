@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I build an app, step by step | NS Softbytes</title>
+<meta name="description" content="The eight steps I follow to take an app from idea to the App Store, and what you get from each one.">
+<link rel="canonical" href="https://nishanth.dev/blog/how-i-build-an-app.html">
+<meta name="theme-color" content="#042B59">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NS Softbytes">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How I build an app, step by step | NS Softbytes">
+<meta property="og:description" content="The eight steps I follow to take an app from idea to the App Store, and what you get from each one.">
+<meta property="og:url" content="https://nssoftbytes.com/blog/how-i-build-an-app.html">
+<meta property="og:image" content="https://nssoftbytes.com/assets/img/og/how-i-build-an-app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How I build an app, step by step", "description": "The eight steps I follow to take an app from idea to the App Store, and what you get from each one.", "datePublished": "2026-11-26", "inLanguage": "en", "author": {"@type": "Person", "name": "Nishanth Kumar", "url": "https://nishanth.dev"}, "publisher": {"@type": "Organization", "name": "NS Softbytes", "logo": {"@type": "ImageObject", "url": "https://nssoftbytes.com/assets/img/icon-512.png"}}, "image": "https://nssoftbytes.com/assets/img/og/how-i-build-an-app.png", "mainEntityOfPage": "https://nssoftbytes.com/blog/how-i-build-an-app.html"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="NS Softbytes home"><svg class="brand-mark" viewBox="30 140 690 390" aria-hidden="true" focusable="false"><path class="ink" d="M78 380 V234 L312 476 V184" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path class="ink" d="M588 232 H530 A64 64 0 0 0 530 360 H612 A62 62 0 0 1 612 484 H469" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle class="byte" cx="78" cy="480" r="28"/><circle class="byte" cx="676" cy="232" r="28"/></svg><span class="brand-name">NS Softbytes</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About us</a><a href="../services.html">What we do</a><a href="../products.html">Products</a><a href="../blog.html" aria-current="page">Blog</a></nav>
+    <div class="header-end">
+      <div class="lang" role="group" aria-label="Language"><a href="../blog.html" lang="en" hreflang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">/</span><a href="../nl/blog.html" lang="nl" hreflang="nl">NL</a></div>
+      <a class="btn btn-glass header-cta" href="../contact.html">Contact us</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero-sm post-hero">
+  <div class="hero-frame">
+    <p class="crumbs"><a href="../blog.html">Blog</a> / Process</p>
+    <h1>How I build an app, step by step</h1>
+    <p class="lead" style="max-width: 720px">The eight steps I follow to take an app from idea to the App Store, and what you get from each one.</p>
+    <div class="post-meta"><span class="by"><img src="../assets/img/nishanth-kumar.jpg" alt="" width="36" height="36">Nishanth Kumar</span><time datetime="2026-11-26">26 November 2026</time><span>4 min read</span></div>
+  </div>
+</section>
+<section class="section"><div class="container">
+  <article class="post-body">
+<p>Founders often ask me what building an app together actually looks like. This is the process I follow, whether I’m building for a client or with a founder as a co-founder. It’s the same eight steps every time, and each one ends with something concrete in your hands.</p>
+
+<h2>1. Discovery call</h2>
+<p>We talk through the idea, who it’s for and what success looks like. I ask a lot of questions about the users and the problem, and fewer about features. I’ll also be honest if I think something isn’t worth building yet.</p>
+<p><strong>You get:</strong> a clear view of whether, and how, to build it.</p>
+
+<h2>2. Scope the first version</h2>
+<p>Most ideas start too big. Together we cut it down to the smallest version worth putting in people’s hands, and write down what comes later so nothing is lost.</p>
+<p><strong>You get:</strong> a feature list for version one, a timeline and an estimate.</p>
+
+<h2>3. Design</h2>
+<p>Design happens in Figma, with your designer or one we bring in. I review every screen while it’s still cheap to change, checking that it’s practical to build and pleasant to use on a real phone.</p>
+<p><strong>You get:</strong> clickable designs for the key flows.</p>
+
+<h2>4. Architecture and setup</h2>
+<p>Here I choose how to build it: native Swift and SwiftUI, React Native with TypeScript, or a mix. I set up the project, the backend and automated builds, so every change is tested and shipped the same way from day one.</p>
+<p><strong>You get:</strong> a codebase a future team can pick up and work in.</p>
+
+<h2>5. Build in short cycles</h2>
+<p>I build in one- or two-week cycles. At the end of each, you get a new build through TestFlight, so you see progress on your own phone instead of in status reports. Feedback goes straight into the next cycle.</p>
+<p><strong>You get:</strong> a working app that improves every week.</p>
+
+<h2>6. Test</h2>
+<p>Logic is covered by automated tests with XCTest, and key flows like sign-up or checkout get UI tests with XCUITest. I also test on real devices, different screen sizes and older iOS versions, because that’s where surprises hide.</p>
+<p><strong>You get:</strong> fewer surprises at launch.</p>
+
+<h2>7. Launch</h2>
+<p>Launch is more than pressing a button. It means App Store and Google Play listings, screenshots, privacy details and getting through review. I’ve shipped apps to both stores many times, so I know what reviewers look for.</p>
+<p><strong>You get:</strong> your app live in the stores.</p>
+
+<h2>8. Improve and grow</h2>
+<p>After launch, crash reports, analytics and user feedback decide what comes next. If you’re hiring your own team, I help onboard them and hand over a codebase they can move fast in.</p>
+<p><strong>You get:</strong> a product that keeps getting better.</p>
+
+<h2>Native, cross-platform or both?</h2>
+<p>Step four is where this gets decided. I go native with Swift and SwiftUI when the app lives mostly on iPhone and iPad, needs the best performance and animation, or depends on new Apple features. I reach for React Native with TypeScript when you need iOS and Android from day one with a small team, or your team already works in React. I wrote more about that choice in <a href="react-native-typescript.html">Why I build React Native apps with TypeScript</a>.</p>
+
+<h2>What makes it work</h2>
+<p>None of these steps is unusual on its own. What makes the difference is keeping them small and visible: a scope you can read in five minutes, a build on your phone every week, and honest conversations whenever something takes longer than planned.</p>
+<p class="post-note">This article was first published on <a href="https://nishanth.dev/blog/how-i-build-an-app.html">nishanth.dev</a>, the personal site of our founder.</p>
+  </article>
+  <aside class="post-cta" aria-label="Work with us">
+    <img src="../assets/img/nishanth-kumar.jpg" alt="" width="64" height="64">
+    <div><strong>Want help with this on your product?</strong><span>We build, review and scale apps, web platforms and the cloud behind them.</span></div>
+    <a class="btn btn-light" href="https://cal.com/nishanth-kumar-n-s-5o5mxz/30min" target="_blank" rel="noopener">Book a call</a>
+  </aside>
+</div></section>
+<section class="section section-alt"><div class="container">
+  <div class="section-head"><h2>More articles</h2><a href="../blog.html">All articles</a></div>
+  <div class="articles"><a class="article" href="../blog/plan-an-mvp.html" data-topic="product"><span class="topic">Product</span><h3>How to plan an MVP you won’t have to rewrite</h3><p>Cut scope, not corners: what to build first, what to skip, and the foundations that save you later.</p><span class="meta">6 min read</span></a><a class="article" href="../blog/gdpr-checklist-for-apps.html" data-topic="product"><span class="topic">Security</span><h3>A GDPR checklist for apps and web platforms</h3><p>The privacy basics every product serving European users should build in from the start.</p><span class="meta">7 min read</span></a><a class="article" href="../blog/follow-the-sun-development.html" data-topic="product"><span class="topic">Process</span><h3>How follow-the-sun development works across three time zones</h3><p>How our teams in Chennai, Almere and Ottawa hand work over, and when this way of working helps a project.</p><span class="meta">5 min read</span></a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="NS Softbytes"><svg class="brand-mark" viewBox="30 140 690 390" aria-hidden="true" focusable="false"><path class="ink" d="M78 380 V234 L312 476 V184" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path class="ink" d="M588 232 H530 A64 64 0 0 0 530 360 H612 A62 62 0 0 1 612 484 H469" fill="none" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle class="byte" cx="78" cy="480" r="28"/><circle class="byte" cx="676" cy="232" r="28"/></svg><span class="brand-name">NS Softbytes</span></a>
+        <p>Custom software, web and mobile development. Headquartered in Almere, the Netherlands.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../about.html">About us</a></li>
+          <li><a href="../services.html">What we do</a></li>
+          <li><a href="../products.html">Products</a></li>
+          <li><a href="../blog.html">Blog</a></li>
+          <li><a href="../contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Careers</h2>
+        <ul>
+          <li><a href="../careers.html">Work with us</a></li>
+          <li><a href="../careers.html#apply">Open application</a></li>
+          <li><a class="hiring" href="../careers.html">We’re growing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Our offices</h2>
+        <div class="footer-offices">
+          <div class="footer-office"><strong>Almere</strong><span class="role">Headquarters</span><span>Netherlands</span></div>
+          <div class="footer-office"><strong>Ottawa</strong><span class="role alt">Regional office</span><span>Canada</span></div>
+          <div class="footer-office"><strong>Chennai</strong><span class="role alt">Development centre</span><span>India</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> NS Softbytes. All rights reserved.</p>
+      <ul>
+        <li>KvK 92802818</li>
+        
+        <li><a href="../privacy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
