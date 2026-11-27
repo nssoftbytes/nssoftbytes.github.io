@@ -5,8 +5,9 @@ Upload everything in this folder to the root of your web hosting (for example pu
 keeping the folder structure. index.html is the English home page; nl/ holds the Dutch version.
 
 Structure
-- English pages:   index, about, services, products, blog, contact, careers, privacy (.html)
-- Dutch pages:     nl/ (same file names)
+- English pages:   index, about, services, how-we-work, faq, products, blog, contact, careers, privacy (.html)
+- Service pages:   services/*.html (10 subpages, one per service)
+- Dutch pages:     nl/ and nl/services/ (same file names)
 - Articles:        blog/*.html (14 articles, English)
 - 404 page:        404.html (shown by GitHub Pages for any missing address)
 - Styles/scripts:  assets/css/style.css, assets/js/main.js
@@ -34,7 +35,10 @@ Publishing on GitHub Pages
 5. Submit https://nssoftbytes.com/sitemap.xml in Google Search Console.
 6. Have the privacy policy checked by a privacy professional.
 
-About the 7 articles copied from nishanth.dev
-- Each one has a "canonical" link pointing to the original on nishanth.dev, so search engines
-  don't treat the two copies as duplicate content. They are left out of sitemap.xml for the same reason.
-  The 7 new articles are original to nssoftbytes.com and are fully indexed.
+About the 7 articles from nishanth.dev
+- They now live on nssoftbytes.com as the main (canonical) version, with no links back to nishanth.dev
+  other than your name in the byline.
+- To avoid Google seeing the same articles on two sites, do ONE of these on nishanth.dev:
+  a) remove those 7 blog posts there, or
+  b) add this line to the <head> of each post on nishanth.dev, pointing to its new home:
+     <link rel="canonical" href="https://nssoftbytes.com/blog/ARTICLE-NAME.html">

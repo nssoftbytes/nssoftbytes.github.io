@@ -135,6 +135,32 @@
     });
   });
 
+  // "What do you want to build?" selector (tabs)
+  var picker = document.querySelector("[data-picker]");
+  if (picker) {
+    var tabs = Array.prototype.slice.call(picker.querySelectorAll('[role="tab"]'));
+    var select = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t, false); });
+      t.addEventListener("keydown", function (ev) {
+        var n = null;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") n = tabs[(i + 1) % tabs.length];
+        if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (ev.key === "Home") n = tabs[0];
+        if (ev.key === "End") n = tabs[tabs.length - 1];
+        if (n) { ev.preventDefault(); select(n, true); }
+      });
+    });
+  }
+
   // Blog topic filter
   var filters = document.querySelector("[data-filters]");
   if (filters) {
