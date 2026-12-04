@@ -3,14 +3,14 @@
   "use strict";
   var NL = (document.documentElement.lang || "en").indexOf("nl") === 0;
   var TXT = NL ? {
-    open: "Nu aan het werk", closed: "Offline, terug om 09:00", now: "Nu",
+    open: "Nu aan het werk", closed: "Offline, terug om 09:00", closedTomorrow: "Offline, morgen om 09:00 terug", closedWeekend: "Offline, maandag om 09:00 terug", now: "Nu",
     fill: function (l) { return "Vul " + l + " in, dan kunnen we reageren."; },
     email: "Vul een geldig e-mailadres in, bijvoorbeeld jan@bedrijf.nl.",
     notConnected: "Dit formulier is nog niet gekoppeld. Voeg je Formspree-formulier-ID toe aan de pagina.",
     sending: "Bezig met versturen…", failed: "Je bericht is niet verstuurd. Controleer je verbinding en probeer het opnieuw.",
     menuOpen: "Menu openen", menuClose: "Menu sluiten"
   } : {
-    open: "Working now", closed: "Offline, back at 09:00", now: "Now",
+    open: "Working now", closed: "Offline, back at 09:00", closedTomorrow: "Offline, back tomorrow at 09:00", closedWeekend: "Offline, back Monday at 09:00", now: "Now",
     fill: function (l) { return "Fill in " + l + " so we can reply."; },
     email: "Enter a valid email address, for example jane@company.com.",
     notConnected: "This form isn’t connected yet. Add your Formspree form ID to the page.",
@@ -43,10 +43,11 @@
   }
 
   // Office clocks
+  // Office hours in local time, as minutes since midnight
   var OFFICES = {
-    almere: "Europe/Amsterdam",
-    chennai: "Asia/Kolkata",
-    ottawa: "America/Toronto"
+    almere: { tz: "Europe/Amsterdam", open: 9 * 60, close: 17 * 60 + 30 },
+    chennai: { tz: "Asia/Kolkata", open: 9 * 60, close: 18 * 60 },
+    ottawa: { tz: "America/Toronto", open: 9 * 60, close: 17 * 60 }
   };
 
   function localParts(tz) {
@@ -62,15 +63,20 @@
 
   function updateClocks() {
     document.querySelectorAll("[data-office]").forEach(function (el) {
-      var tz = OFFICES[el.getAttribute("data-office")];
-      if (!tz) return;
+      var office = OFFICES[el.getAttribute("data-office")];
+      if (!office) return;
       try {
-        var p = localParts(tz);
-        var open = p.weekday !== "Sat" && p.weekday !== "Sun" && p.hour >= 9 && p.hour < 18;
+        var p = localParts(office.tz);
+        var mins = p.hour * 60 + parseInt(p.minute, 10);
+        var weekend = p.weekday === "Sat" || p.weekday === "Sun";
+        var open = !weekend && mins >= office.open && mins < office.close;
+        var closedText = TXT.closed;
+        if (!open && (weekend || (p.weekday === "Fri" && mins >= office.close))) closedText = TXT.closedWeekend;
+        else if (!open && mins >= office.close) closedText = TXT.closedTomorrow;
         var time = el.querySelector("[data-time]");
         var status = el.querySelector("[data-status]");
         if (time) time.textContent = p.hh + ":" + p.minute;
-        if (status) status.textContent = open ? TXT.open : TXT.closed;
+        if (status) status.textContent = open ? TXT.open : closedText;
         el.classList.toggle("is-open", open);
       } catch (e) { /* older browsers: leave static text */ }
     });
